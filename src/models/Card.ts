@@ -18,8 +18,9 @@ export class Card {
 
     //the image path of the cards
     getCardPath(): string {
-        if (!this.faceUp) return "/cardsPNG/back.png";
-        return `/cardsPNG/${this.suit}/${this.rank}.png`;
+        const base = document.baseURI;
+        if (!this.faceUp) return new URL("cardsPNG/back.png", base).href;
+        return new URL(`cardsPNG/${this.suit}/${this.rank}.png`, base).href;
     }
 
     //changes if the card if face up or down

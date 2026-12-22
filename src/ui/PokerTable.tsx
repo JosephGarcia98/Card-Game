@@ -78,7 +78,7 @@ export default function PokerTable({game, onBack}: Props) {
                                     player.hand.map((_, i) => (
                                         <img
                                             key={i}
-                                            src="/cardsPNG/back.png"
+                                            src={new URL("cardsPNG/back.png", document.baseURI).href}
                                             className={styles.smallCard}
                                         />
                                     ))

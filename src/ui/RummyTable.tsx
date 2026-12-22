@@ -78,7 +78,11 @@ export default function RummyTable({ game, onBack }: Props) {
                             </div>
                             <div className={styles.cardRow}>
                                 {p.hand.map((card, cardIndex) => (
-                                    <img src="/cardsPNG/back.png" className={styles.smallCard} />
+                                    <img
+                                        key={cardIndex}
+                                        src={new URL("cardsPNG/back.png", document.baseURI).href}
+                                        className={styles.smallCard}
+                                    />
                                 ))}
                             </div>
                             <div className={styles.meldArea}>
@@ -105,7 +109,7 @@ export default function RummyTable({ game, onBack }: Props) {
                         </div>
                     ) : (
                         <img
-                            src="/cardsPNG/back.png"
+                            src={new URL("cardsPNG/back.png", document.baseURI).href}
                             className={styles.deckCard}
                             onClick={() => {
                                 const player = game.getCurrentPlayer();

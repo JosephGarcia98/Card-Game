@@ -50,17 +50,17 @@ export default function RideBusTable({ game, onBack }: Props) {
                 ))}
                 {!game.showCurrentCard && !game.gameOver && (
                     <img
-                        src="/cardsPNG/back.png"
+                        src={new URL("cardsPNG/back.png", document.baseURI).href}
                         className={styles.currentCard}
                     />
                 )}
-                {game.showCurrentCard && game.currentCard && (
-                    <img
-                        src={game.currentCard.getCardPath()}
-                        className={styles.currentCard}
-                    />
-                )}
-            </div>
+    {game.showCurrentCard && game.currentCard && (
+        <img
+            src={game.currentCard.getCardPath()}
+            className={styles.currentCard}
+        />
+    )}
+</div>
             <h2 className={styles.message}>
                 {game.message}
             </h2>

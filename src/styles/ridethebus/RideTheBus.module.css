@@ -1,7 +1,7 @@
 /* ================= TABLE ================= */
 .table {
     min-height: 100vh;
-    background-image: url("../../public/assets/gamebackground.jpg");
+    background-image: url("../../assets/gamebackground.jpg");
     background-size: cover;
     background-position: center;
     display: flex;
