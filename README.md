@@ -125,7 +125,7 @@ The Rummy AI uses Monte Carlo simulation to evaluate possible ways of improving 
 
 ## Download and Play the Prebuilt Mac App
 
-Download Here:
+Download Here:https://github.com/JosephGarcia98/Card-Game/releases/tag/v1.0.0
 
 ---
 

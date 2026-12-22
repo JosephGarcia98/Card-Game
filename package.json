@@ -1,14 +1,18 @@
 {
-  "name": "game",
+  "name": "card-games",
+  "productName": "Card Games",
   "version": "1.0.0",
   "type": "module",
-  "description": "A personal project: a modular casino card game engine that supports multiple games using a shared system architecture.      Originally built for Poker, it was refactored into a modular system so new games can be added without rewriting core systems like AI, betting, or card handling.",
-  "main": "index.js",
+  "description": "A personal project: a modular casino card game engine that supports multiple games using a shared system architecture.",
+  "main": "dist-electron/main.js",
   "scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "preview": "vite preview"
-},
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron:build": "tsc -p electron/tsconfig.json",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && VITE_DEV_SERVER_URL=http://localhost:5173 electron .\"",
+    "package": "npm run build && npm run electron:build && electron-builder"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -17,12 +21,28 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3",
-    "vite": "^7.3.1"
+    "typescript": "^5.9.3"
+  },
+  "build": {
+    "appId": "com.josephgarcia.cardgames",
+    "productName": "Card Games",
+    "artifactName": "Card Games.${ext}",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "icon": "public/assets/icon.icns",
+      "target": "dmg"
+    }
   },
   "devDependencies": {
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.1.4"
+    "@vitejs/plugin-react": "^6.1.1",
+    "concurrently": "^10.0.5",
+    "electron": "^44.13.3",
+    "electron-builder": "^26.18.0",
+    "vite": "^8.2.2",
+    "wait-on": "^9.1.0"
   }
 }
